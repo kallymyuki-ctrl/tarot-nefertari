@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarot Nefertari — Tarot Egipcio Online Gratis</title>
+<meta name="description" content="Tiragem gratis de tarot egipcio: carta do momento e linha do tempo (passado, presente e futuro), com significado didatico e conselho. Novo olhar todo dia, sem cadastro.">
+<style>
+:root{--bg:#0b1026;--panel:#141b3d;--gold:#c9a227;--gold2:#f0d47a;--lapis:#2b4bd8;--txt:#f5eedd;--mut:#b8b29a;--line:#3a3460}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a2358,transparent 55%),radial-gradient(ellipse at 90% 110%,#3d2f0a,transparent 50%),var(--bg);color:var(--txt);font-family:Georgia,serif}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 56px}
+.hero{text-align:center;padding:18px 0 6px}
+.sun{font-size:2.6rem;color:var(--gold)}
+h1{margin:4px 0 2px;font-size:clamp(1.9rem,5vw,2.9rem);letter-spacing:.04em;color:var(--gold2)}
+.sub{color:var(--mut);margin:0 auto;max-width:560px;font-family:system-ui,sans-serif;font-size:.95rem}
+.rule{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto;max-width:520px;border-radius:99px}
+.cardbox{background:linear-gradient(180deg,#171f49,#101736);border:1px solid var(--gold);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0009}
+h2{color:var(--gold2);margin:0 0 8px;font-size:1.35rem}
+p,li{font-family:system-ui,sans-serif;color:#e8e2cc;line-height:1.55}
+.mut{color:var(--mut)}
+label{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--mut);display:block;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1026;color:var(--txt);font-size:1rem}
+.btn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a02;border:0;border-radius:12px;padding:13px 20px;font-weight:800;cursor:pointer;font-size:1rem;font-family:system-ui,sans-serif;text-decoration:none}
+.btn.sec{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.spread{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.slot{text-align:center;width:150px}
+.slot .pos{font-family:system-ui,sans-serif;color:var(--gold2);font-weight:700;margin-bottom:8px;font-size:.9rem}
+.tarot{width:140px;height:210px;margin:0 auto;border-radius:14px;border:2px solid var(--gold);perspective:700px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.tarot.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:10px}
+.back{background:repeating-linear-gradient(45deg,#1d2a6b 0 10px,#16225a 10px 20px),#1d2a6b;color:var(--gold);font-size:2.2rem}
+.back small{font-size:.65rem;letter-spacing:.2em;margin-top:8px}
+.front{background:linear-gradient(180deg,#f7ecc8,#e7d193);color:#3a2a05;transform:rotateY(180deg)}
+.front .num{font-size:.9rem;letter-spacing:.15em}.front .sym{font-size:2.6rem;margin:8px 0}.front .nm{font-weight:800;font-size:1rem;text-align:center}
+.meaning{background:#0b1026;border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;font-family:system-ui,sans-serif}
+.meaning b{color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.step{background:#0b1026;border:1px solid var(--line);border-radius:12px;padding:14px}
+.step b{color:var(--gold2)}
+.hist{font-size:.9rem}
+footer{text-align:center;color:var(--mut);font-family:system-ui,sans-serif;font-size:.85rem;margin-top:26px}
+@media(max-width:520px){.slot{width:31%}.tarot{width:96px;height:150px}.front .sym{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="sun">☀</div>
+<h1>TAROT NEFERTARI</h1>
+<p class="sub">Tarot egipcio online e gratis. Faca uma pergunta em silencio, escolha a tiragem e vire as cartas. Interpretacao didatica, para reflexao — nao substitui decisao profissional.</p>
+<div class="rule"></div>
+</header>
+
+<section class="cardbox">
+<h2>Sua tiragem</h2>
+<label for="q">Sua pergunta (opcional, fica so no seu aparelho)</label>
+<input id="q" placeholder="Ex.: Como esta minha fase no trabalho?">
+<label for="mode">Tipo de tiragem</label>
+<select id="mode">
+<option value="1">Carta do Momento — 1 carta</option>
+<option value="3" selected>Linha do Tempo — passado, presente e futuro</option>
+</select>
+<div class="btns">
+<button class="btn" id="draw" type="button">Embaralhar e virar as cartas</button>
+<a class="btn sec" id="shareW" target="_blank" rel="noopener" style="display:none">Compartilhar no WhatsApp</a>
+</div>
+<div class="spread" id="spread"></div>
+<div id="results"></div>
+</section>
+
+<section class="cardbox">
+<h2>Como ler, em 3 passos</h2>
+<div class="steps">
+<div class="step"><b>1. Pergunte</b><p class="mut">Uma pergunta clara por vez. Evite sim/nao: pergunte "o que preciso saber sobre...".</p></div>
+<div class="step"><b>2. Vire e observe</b><p class="mut">Olhe a imagem antes de ler: cores, rosto da carta e sensacao. A primeira impressao tambem e leitura.</p></div>
+<div class="step"><b>3. Ligue os pontos</b><p class="mut">Na linha do tempo, a carta do meio e o presente: e a partir dela que passado e futuro fazem sentido.</p></div>
+</div>
+</section>
+
+<section class="cardbox">
+<h2>Diario de tiragens</h2>
+<p class="mut">Fica salvo so neste aparelho. Volte daqui a 7 ou 30 dias e compare: o tarot egipcio e um espelho do momento, nao uma sentenca.</p>
+<div id="hist"></div>
+<div class="btns"><button class="btn sec" id="clearH" type="button">Limpar diario</button></div>
+</section>
+
+<section class="cardbox">
+<h2>Como este site se sustenta</h2>
+<p>Gratis para visitar, sem cadastro e sem vender seus dados. Quem sustenta e a rede de anuncios <b>Adcash</b>, que nao cobra nada do site: exibe anuncio e paga por visita/clique valido. Hospedagem gratis via GitHub Pages. Voce ajuda compartilhando seu resultado — e assim, todo mundo ganha.</p>
+</section>
+
+<footer>Tarot Nefertari — tiragem egipcia para reflexao. Arte e textos originais deste site.<br>Conteudo de entretenimento e autoconhecimento.</footer>
+</div>
+<script>
+var ARC=[
+["O Louco","&#9762;","Recomeco e salto no escuro com fe. Tambem alerta para impulsividade.","Sim ao novo, mas olhe o chao antes do passo."],
+["O Mago","&#10022;","Vontade vira acao: voce tem as ferramentas na mesa.","Comece com o que ja tem, sem esperar o momento perfeito."],
+["A Sacerdotisa","&#9770;","Misterio e intuicao: nem tudo precisa ser dito agora.","Silencio e escuta antes de decidir."],
+["A Imperatriz","&#10087;","Abundancia, cuidado e crescimento natural.","Nutra o projeto como quem cultiva um jardim."],
+["O Imperador","&#9819;","Estrutura, regra e autoridade sobre a propria vida.","Organize primeiro; o resto segue."],
+["O Hierofante","&#9765;","Tradicao, mestre e aprendizado formal.","Busque quem ja passou pelo caminho."],
+["Os Enamorados","&#10084;","Escolha de coracao e uniao de opostos.","Decida pelo valor, nao pelo medo."],
+["O Carro","&#9733;","Vitoria pela direcao firme e velocidade certa.","Mire o alvo e nao afrouxe a mao."],
+["A Justica","&#9878;","Equilibrio, verdade e consequencia das escolhas.","Seja honesto nos numeros e nas palavras."],
+["O Eremita","&#9730;","Busca interior e solitude produtiva.","Recolha-se um pouco para enxergar o todo."],
+["A Roda da Fortuna","&#9784;","Ciclo que gira: fase boa ou fase dificil passa.","Aproveite a maré, sem se apegar a ela."],
+["A Forca","&#9829;","Coragem mansa: dominar o impulso, nao suprimi-lo.","Firmeza com gentileza vence mais."],
+["O Enforcado","&#10013;","Pausa necessaria e novo angulo de vista.","Pare de forcar: a resposta vem da espera."],
+["A Morte","&#10047;","Fim de ciclo e espaco para o novo nascer.","Encerre com gratidao o que ja acabou."],
+["A Temperanca","&#9763;","Medida, mistura e paciencia alquimica.","Menos um pouco de cada excesso."],
+["O Diabo","&#9790;","Apego e tentacao que prendem.","Nomeie o vicio ou medo e ele perde forca."],
+["A Torre","&#9756;","Queda do que estava fragil: verdade que liberta.","Reconstrua sobre base verdadeira."],
+["A Estrela","&#9733;","Esperanca calma depois da tempestade.","Confie no processo e descanse."],
+["A Lua","&#9790;","Ilusao e inconsciente: nem tudo e o que parece.","Confira os fatos antes de temer."],
+["O Sol","&#9728;","Clareza, alegria e sucesso visivel.","Mostre seu trabalho ao mundo."],
+["O Julgamento","&#9825;","Despertar e chamado para uma nova fase.","Atenda ao chamado e perdoe o passado."],
+["O Mundo","&#127757;","Completude: ciclo fechado com mestrado.","Celebre e abra a proxima volta."]
+];
+var spread=document.getElementById("spread"),results=document.getElementById("results"),share=document.getElementById("shareW"),lastText="";
+function pick(n){var pool=ARC.map(function(_,i){return i}),out=[];
+for(var i=0;i<n;i++){out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}return out}
+function draw(){
+var n=+document.getElementById("mode").value;
+var names=n===1?["Sua carta"]:["Passado","Presente","Futuro"];
+var idx=pick(n);spread.innerHTML="";results.innerHTML="";share.style.display="none";
+idx.forEach(function(ai,pos){
+var a=ARC[ai];var slot=document.createElement("div");slot.className="slot";
+slot.innerHTML='<div class="pos">'+names[pos]+'</div><div class="tarot" id="t'+pos+'"><div class="inner"><div class="face back">&#9765;<small>NEFERTARI</small></div><div class="face front"><div class="num">'+toRoman(ai)+'</div><div class="sym">'+a[1]+'</div><div class="nm">'+a[0]+'</div></div></div></div>';
+spread.appendChild(slot);
+setTimeout(function(){document.getElementById("t"+pos).classList.add("flip")},350*(pos+1));
+});
+setTimeout(function(){
+var h="",txt="Minha tiragem no Tarot Nefertari:\n";
+var q=document.getElementById("q").value.trim();if(q)txt+="Pergunta: "+q+"\n";
+idx.forEach(function(ai,pos){var a=ARC[ai];
+h+='<div class="meaning"><b>'+names[pos]+': '+a[0]+'</b><br>'+a[2]+'<br><span style="color:var(--gold2)">Conselho:</span> '+a[3]+'</div>';
+txt+=names[pos]+": "+a[0]+"\n";});
+results.innerHTML=h;lastText=txt;
+share.style.display="inline-block";share.href="https://wa.me/?text="+encodeURIComponent(txt+"Faca a sua gratis: "+location.href);
+saveHist(txt);
+},900);
+}
+function toRoman(i){var r=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];return r[i]}
+function saveHist(txt){
+try{var h=JSON.parse(localStorage.getItem("tarotHist")||"[]");h.unshift({d:new Date().toLocaleDateString("pt-BR"),t:txt});h=h.slice(0,5);localStorage.setItem("tarotHist",JSON.stringify(h));showHist(h)}catch(e){}
+}
+function showHist(h){
+var el=document.getElementById("hist");if(!h){try{h=JSON.parse(localStorage.getItem("tarotHist")||"[]")}catch(e){h=[]}}
+if(!h.length){el.innerHTML='<p class="mut hist">Nenhuma tiragem ainda. A sua aparece aqui.</p>';return}
+el.innerHTML=h.map(function(x){return '<div class="meaning hist"><b>'+x.d+'</b><br>'+x.t.replace(/\n/g,"<br>")+'</div>'}).join("");
+}
+document.getElementById("draw").onclick=draw;
+document.getElementById("clearH").onclick=function(){try{localStorage.removeItem("tarotHist")}catch(e){}showHist([])};
+spread.innerHTML='<p class="mut">Toque em embaralhar para virar suas cartas.</p>';
+showHist();
+</script>
+<!-- Adcash: colar no head o snippet da zona deste site apos publicar e criar a zona -->
+</body>
+</html>
